@@ -1,10 +1,8 @@
-# Installation
-
-## Supported Operating Systems
+# Supported Operating Systems
 
 IDF should work on Mac OS X and most flavors of Linux. It does not support Windows.
 
-## Prerequisites
+# Prerequisites
 
 IDF requires a couple of libraries that you'll need to install via your package manager if they're not already present.
 
@@ -17,7 +15,7 @@ IDF requires a couple of libraries that you'll need to install via your package 
 **Mac OS X**  
 The IOKit and CoreFoundation frameworks are required and should already be present. You'll have to find a Mac guru (not me) if they're not.
 
-## Compiling
+# Compiling
 
 **Trick**  
 If you're using IDF with [Trick](https://github.com/nasa/trick), you don't need to build the IDF library. Stop reading this page and skip to [[Trick Integration]]!
@@ -25,5 +23,5 @@ If you're using IDF with [Trick](https://github.com/nasa/trick), you don't need 
 **Standalone**  
 I don't have any fancy configure script yet, so just `cd` to the top directory, type `make`, and cross your fingers! `libidf.a` will appear in the `build/lib` directory (hopefully).
 
-## Installing
+# Installing
 There's no install target yet either. One day, I'll learn Autotools. But not today.
