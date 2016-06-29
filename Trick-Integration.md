@@ -54,13 +54,10 @@ Are you still programming in the compiled side of Trick? Didn't you know that yo
 
 IDF searches for devices using the following algorithm:
 
-- If `~/.idf/config.py` exists, IDF `execfile`'s it in the context of the `Configurator` instance. The use of this config file allows the specification of available devices to be independent of the simulation files. For instance, you *could* configure IDF right in your input file. But then that input file only works for developers who have your input device. If Bob in the cube across the hall has a different device, now he has to change the input file, which is surely tracked in your repository, breaking it for everyone who doesn't have *his* device.
-
-Thus, `Configurator` methods are available via `self`.
+- If `~/.idf/config.py` exists, IDF `execfile`'s it in the context of the `Configurator` instance. The use of this config file allows the specification of available devices to be independent of the simulation files. For instance, you *could* configure IDF right in your input file. But then that input file only works for developers who have your input device. If Bob in the cube across the hall has a different device, now he has to change the input file, which is surely tracked in your repository, breaking it for everyone who doesn't have *his* device. Since this sort of configuration is machine-specific, you should keep it with the machine and out of your repository. Because `execfile` preserves the caller's context, you can access `Configurator` methods in your config file via `self`. For instance:
 ```python
 self.addMasterDevice(trick.UsbWingMan())
 ```
-
-- if 
-
-The `Configurator`'s constructor tries to save you some trouble by allowing a good bit of flexibility in how input devices are chosen. Like the `SimObject` above, you can inherit all of its convenient goodness by deriving from it in your own class. In fact, you have to!
+- If `~/.idf/config.py` does not exist, IDF tries `~/.idf_<hostname>/config.py` instead. This can be useful if you have multiple machines that share the same home directory but need individual config files.
+- If neither of those files exist, IDF uses the first connected USB device it knows about and calls `addMasterDevice`, described below.
+- If no devices can be found, IDF launches the Virtual Hand Controller.
