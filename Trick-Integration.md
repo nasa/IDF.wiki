@@ -2,7 +2,7 @@ IDF offers several conveniences to ease integration with a [Trick](https://githu
 
 # Makefile
 
-`trick/makefiles/idf.mk` handles all of the stuff you'd usually have to put in your sims's `S_overrides.mk` file:
+`trick/makefiles/core.mk` handles all of the stuff you'd usually have to put in your sims's `S_overrides.mk` file:
 
 - including the path to header files in `TRICK_CFLAGS` and `TRICK_CXXFLAGS`
 - including the path to sim objects in `TRICK_SFLAGS`
@@ -28,7 +28,7 @@ Frequent users of IDF will find themselves implementing the same infrastructure 
 Now that all the boring standard infrastructure stuff is taken care of, you're left with the decidedly more enjoyable task of adding your application-specific functionality by deriving your `SimObject` from `IdfInputDeviceManager` like so:
 
 ```c++
-// make sure you include trick/makefiles/idf.mk from your S_overrides.mk so this file can be found!
+// make sure you include trick/makefiles/core.mk from your S_overrides.mk so this file can be found!
 #include "IdfInputDeviceManager.sm"
 
 class MyInputDeviceManager : public IdfInputDeviceManager {
@@ -66,4 +66,4 @@ self.addMasterDevice(trick.UsbWingMan())
 
 ### addMasterDevice
 
-While the `Configurator` is pretty flexible as to how it searches for devices, once it's found them, someone has to tell it what to do with them. That someone, of course, is you! `addMasterDevice` is an abstract method that you must override, providing the logic necessary to connect the specified device to your simulation. This could be as simple as assigning it to a pointer in your `IdfInputDeviceManager` subclass or as complex as creating multiple `Controller`s and `MutualExclusionGroup`s. It all depends on what you want a device added via this method to do.
+While the `Configurator` is pretty flexible as to how it searches for devices, once it's found them, someone has to tell it what to do with them. That someone, of course, is you! `addMasterDevice` is an abstract method that you must override, providing the logic necessary to connect the specified device to your simulation. This could be as simple as creating a single `Controller` and assigning it to a pointer in your `IdfInputDeviceManager` subclass or as complex as creating multiple `Controller`s and `MutualExclusionGroup`s and adding them to `CompositeController`s. It all depends on what you want a device added via this method to do.
