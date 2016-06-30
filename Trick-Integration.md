@@ -12,7 +12,7 @@ IDF offers several conveniences to ease integration with a [Trick](https://githu
 A bunch of details about which you'd rather not worry! Rest easy, my friend, and simply include IDF's makefile from your sim's `S_overrides.mk`:
 
 ```make
-include ${IDF_HOME}/trick/makefiles/idf.mk
+include ${IDF_HOME}/trick/makefiles/core.mk
 ```
 
 # Sim Object
@@ -52,6 +52,8 @@ IDF's own example simulations use this approach, so if you need a little more su
 
 Are you still programming in the compiled side of Trick? Didn't you know that you can write entire simulations in the input file!? Type safety and proactive syntax checking be damned! If you like your errors at run time, `trick/python/idf` is for you. It's primary feature is the `idf.config.Configurator` class which, in cooperation with an `IdfInputDeviceManager`, allows you to configure your input devices from the input file. It's usefulness revolves around two concepts: how to find input devices and how to add them to your sim.
 
+### Specifying Input Devices
+
 IDF searches for devices using the following algorithm:
 
 - If `~/.idf/config.py` exists, IDF `execfile`'s it in the context of the `Configurator` instance. The use of this config file allows the specification of available devices to be independent of the simulation files. For instance, you *could* configure IDF right in your input file. But then that input file only works for developers who have your input device. If Bob in the cube across the hall has a different device, now he has to change the input file, which is surely tracked in your repository, breaking it for everyone who doesn't have *his* device. Since this sort of configuration is machine-specific, you should keep it with the machine and out of your repository. Because `execfile` preserves the caller's context, you can access `Configurator` methods in your config file via `self`. For instance:
@@ -60,4 +62,8 @@ self.addMasterDevice(trick.UsbWingMan())
 ```
 - If `~/.idf/config.py` does not exist, IDF tries `~/.idf_<hostname>/config.py` instead. This can be useful if you have multiple machines that share the same home directory but need individual config files.
 - If neither of those files exist, IDF uses the first connected USB device it knows about and calls `addMasterDevice`, described below.
-- If no devices can be found, IDF launches the Virtual Hand Controller.
+- If no devices can be found, IDF launches the [[Virtual Hand Controller]].
+
+### addMasterDevice
+
+While the `Configurator` is pretty flexible as to how it searches for devices, once it's found them, someone has to tell it what to do with them. That someone, of course, is you! `addMasterDevice` is an abstract method that you must override, providing the logic necessary to connect the specified device to your simulation. This could be as simple as assigning it to a pointer in your `IdfInputDeviceManager` subclass or as complex as creating multiple `Controller`s and `MutualExclusionGroup`s. It all depends on what you want a device added via this method to do.
