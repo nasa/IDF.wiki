@@ -7,10 +7,10 @@ IDF should work on Mac OS X and most flavors of Linux. It does not support Windo
 IDF requires a couple of libraries that you'll need to install via your package manager if they're not already present.
 
 **Linux (RedHat variants)**  
-`sudo yum install libudev libudev-devel librt`
+`sudo yum install libudev libudev-devel`
 
 **Linux (Debian variants)**  
-`sudo apt-get install libudev libudev-devel librt`
+`sudo apt-get install udev libudev-dev`
 
 **Mac OS X**  
 The IOKit and CoreFoundation frameworks are required and should already be present. You'll have to find a Mac guru (not me) if they're not.
