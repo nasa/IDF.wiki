@@ -61,7 +61,7 @@ IDF searches for devices using the following algorithm:
 self.addMasterDevice(trick.UsbWingMan())
 ```
 - If `~/.idf/config.py` does not exist, IDF tries `~/.idf_<hostname>/config.py` instead. This can be useful if you have multiple machines that share the same home directory but need individual config files.
-- If neither of those files exist, IDF uses the first connected USB device it knows about and calls `addMasterDevice`, described below.
+- If neither of those files exist, IDF uses the first connected HID-class device (USB or Bluetooth) that it knows about and calls `addMasterDevice`, described below.
 - If no devices can be found, IDF launches the [[Virtual Hand Controller]].
 
 ### addMasterDevice
