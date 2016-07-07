@@ -50,7 +50,13 @@ IDF's own example simulations use this approach, so if you need a little more su
 
 # Python Module
 
-Are you still programming in the compiled side of Trick? Didn't you know that you can write entire simulations in the input file!? Type safety and proactive syntax checking be damned! If you like your errors at run time, `trick/python/idf` is for you. It's primary feature is the `idf.config.Configurator` class which, in cooperation with an `IdfInputDeviceManager`, allows you to configure your input devices from the input file. It's usefulness revolves around two concepts: how to find input devices and how to add them to your sim.
+Are you still programming in the compiled side of Trick? Didn't you know that you can write entire simulations in the input file!? Type safety and proactive syntax checking be damned! If you like your errors at run time, `trick/python/idf` is for you. It's primary feature is the `idf.config.Configurator` class which, in cooperation with an `IdfInputDeviceManager`, allows you to configure your input devices from the input file. It's constructor looks like this:
+
+```python
+def __init__(self, deviceManager, vhcVariableName = None)
+```
+
+The required argument is an instance of an `IdfInputDeviceManager` or a derivative thereof (from the section above). The optional argument is a string containing the full name of an instance of `VirtualLayout` (see `models/inputAbstraction`) and is used to enable automatic launching of the [[Virtual Hand Controller]].
 
 ### Specifying Input Devices
 
@@ -62,7 +68,7 @@ self.addMasterDevice(trick.UsbWingMan())
 ```
 - If `~/.idf/config.py` does not exist, IDF tries `~/.idf_<hostname>/config.py` instead. This can be useful if you have multiple machines that share the same home directory but need individual config files.
 - If neither of those files exist, IDF uses the first connected HID-class device (USB or Bluetooth) that it knows about and calls `addMasterDevice`, described below.
-- If no devices can be found, IDF launches the [[Virtual Hand Controller]].
+- If no devices can be found, IDF launches the [[Virtual Hand Controller]] if support has been enabled as described above.
 
 ### addMasterDevice
 
