@@ -58,4 +58,4 @@ Finally, it's just a Java app, so you can run it straight from the command line 
 java -jar apps/vhc/build/VirtualHandController.jar
 ```
 
-Again, you'll have to pass the name of your `VirtualLayout` as an argument. There are a bunch of other options, too. Pass `--help` to get a list.
+Again, you'll have to pass the name of your `VirtualLayout` as an argument via the `-name` option. There are a bunch of other options, too. Pass `--help` to get a list.
