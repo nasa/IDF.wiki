@@ -1,14 +1,15 @@
 [[images/logo.png]]
 
 * [[Installation]]
-  * [Prerequisites](Installation#prerequisites)
-  * [Compiling](Installation#compiling)
-  * [Installing](Installation#installing)
+  * [Supported Operating Systems](../Installation#supported-operating-systems)
+  * [Prerequisites](../Installation#prerequisites)
+  * [Compiling](../Installation#compiling)
+  * [Installing](../Installation#installing)
 * [[Device Permissions]]
 * [[Trick Integration]]
-  * [Makefile](Installation#makefile)
-  * [Sim Object](Installation#sim-object)
-  * [Python Module](Installation#python-module)
+  * [Makefile](../Trick-Integration#makefile)
+  * [Sim Object](../Trick-Integration#sim-object)
+  * [Python Module](../Trick-Integration#python-module)
   * [[Virtual Hand Controller]]
 
 # Doxygen Documentation
