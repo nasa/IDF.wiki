@@ -15,6 +15,10 @@ IDF requires a couple of libraries that you'll need to install via your package 
 **Mac OS X**  
 The IOKit and CoreFoundation frameworks are required and should already be present. You'll have to find a Mac guru (not me) if they're not.
 
+### Java
+
+You'll also need at least Java SE 8 if you want to use the [[Virtual Hand Controller]].
+
 # Compiling
 
 **Trick**  
