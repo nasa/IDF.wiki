@@ -28,7 +28,10 @@ Frequent users of IDF will find themselves implementing the same infrastructure 
 Now that all the boring standard infrastructure stuff is taken care of, you're left with the decidedly more enjoyable task of adding your application-specific functionality by deriving your `SimObject` from `IdfInputDeviceManager` like so:
 
 ```c++
-// make sure you include trick/makefiles/core.mk from your S_overrides.mk so this file can be found!
+/**
+ * make sure you include trick/makefiles/core.mk from your S_overrides.mk so
+ * this file can be found!
+ */
 #include "IdfInputDeviceManager.sm"
 
 class MyInputDeviceManager : public IdfInputDeviceManager {
@@ -36,8 +39,9 @@ class MyInputDeviceManager : public IdfInputDeviceManager {
     public:
 
     /**
-     * IdfInputDeviceManager's constructor requires the period at which you want to run the update job.
-     * It has some optional arguments too, so be sure to check it out!
+     * IdfInputDeviceManager's constructor requires the period at which you want
+     * to run the update job. It has some optional arguments too, so be sure to
+     * check it out!
      */
     MyInputDeviceManager() :
         IdfInputDeviceManager(<period>) {}
