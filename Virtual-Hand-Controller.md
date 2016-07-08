@@ -2,6 +2,10 @@
 
 The Virtual Hand Controller is a Java application that provides a basic six degree-of-freedom device, useful when you don't have any physical devices available. There are a few things you'll need to do to enable support for it in your simulation.
 
+# Minimum Java Version
+
+The VHC requires at least Java SE 8.
+
 # Providing Support
 
 Like all devices, the VHC's input layout is represented by a class in the Input Abstraction Layer. Specifically, `models/inputAbstraction/include/VirtualLayout.hh`. This class contains the fields that the VHC writes to via Trick's Variable Server. Your sim needs to contain an instance of this class so that the VHC has somewhere to send its values. To do so, simply declare a variable of the appropriate type anywhere in your sim, and name it whatever you like. For instance, the example sims (in `examples/trick`) declare it in their `S_define`s like so:
