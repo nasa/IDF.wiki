@@ -1,4 +1,5 @@
 [[Installation]]  
 [[Device Permissions]]  
 [[Trick Integration]]  
-[[Virtual Hand Controller]]
+[[Virtual Hand Controller]]  
+[[Device Configuration]]
