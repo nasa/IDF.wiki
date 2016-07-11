@@ -34,7 +34,7 @@ The path would then be `foo.bar.baz`.
 
 ## Automatic
 
-If you're already using IDF's [Python module](Trick-Integration#python-module), simply providing the `vhcVariableName` argument when constructing `idf.config.Configurator` will cause IDF to automatically launch the VHC when no physical devices are found. If you're just getting started and don't want to bother with the additional infrastructure that requires, it's equally easy to launch the VHC manually.
+If you're already using [idf.config.Configurator](Trick-Integration#python-module), simply providing the `vhcVariableName` argument when constructing it will cause IDF to automatically launch the VHC when no physical devices are found. If you're just getting started and don't want to bother with the additional infrastructure that requires, it's equally easy to launch the VHC manually.
 
 ## Manual
 
@@ -62,4 +62,4 @@ Finally, it's just a Java app, so you can run it straight from the command line 
 java -jar apps/vhc/build/VirtualHandController.jar
 ```
 
-Again, you'll have to pass the name of your `VirtualLayout` as an argument via the `-name` option. There are a bunch of other options, too. Pass `--help` to get a list.
+Again, you'll have to pass the name of your `VirtualLayout` as an argument via the `--name` option. There are a bunch of other options, too. Pass `--help` to get a list.
