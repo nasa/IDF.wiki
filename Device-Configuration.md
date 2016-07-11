@@ -1,10 +1,10 @@
 IDF encourages heavy use of normalized values. The `Input::getNormalizedValue()` function allows retrieval of a device's input normalized to the range [-1, 1] regardless of what the actual raw range is. This simplifies code that deals with `Input`s by providing a standard value range. However, to calculate the normalized value, IDF needs to know the raw ranges for each input. Default ranges are provided for each device in its `InputLayout` class which are usually close enough to use a device reasonably well out of the box. However, actual raw ranges often vary across identical physical devices and can even change throughout the lifetime of a single device. To obtain the highest accuracy for normalized values, each device's ranges should be individually set via `SingleInput::configure` or `SingleInput`'s constructor. IDF's configurator tool can help you determine each input's range and also provides example Python code to affect the changes.
 
-## Compiling
+# Compiling
 
 In the `apps/configurator` directory, run `make`. This should produce an executable named `configurator`.
 
-## Running
+# Running
 
 When executed, the configurator will emit a note about [[Device Permissions]]. If you have a USB or Bluetooth device that is connected and supported by IDF but is not listed, you probably need to broaden its permissions.
 
