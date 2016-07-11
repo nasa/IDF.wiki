@@ -1,7 +1,7 @@
 [[images/logo.png]]
 
 * [[Installation]]
-  * [Supported Operating Systems](../Installation#supported-operating-systems)
+  * [Supported Operating Systems](Installation#supported-operating-systems)
   * [Prerequisites](../Installation#prerequisites)
   * [Compiling](../Installation#compiling)
   * [Installing](../Installation#installing)
