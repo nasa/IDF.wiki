@@ -7,7 +7,7 @@
   * [Installing](Installation#installing)
 * [[Device Permissions]]
 * [[Trick Integration]]
-  * [Makefile](Trick-Integration#sim-makefile)
+  * [Sim Makefile](Trick-Integration#sim-makefile)
   * [Sim Object](Trick-Integration#sim-object)
   * [Python Module](Trick-Integration#python-module)
   * [[Virtual Hand Controller]]
