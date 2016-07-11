@@ -7,7 +7,7 @@ IDF offers several conveniences to ease integration with a [Trick](https://githu
 - including the path to header files in `TRICK_CFLAGS` and `TRICK_CXXFLAGS`
 - including the path to sim objects in `TRICK_SFLAGS`
 - including necessary (OS-specific) libraries in `TRICK_USER_LINK_LIBS`
-- making `IDF_HOME` available as an environment variable at run time
+- setting (if not already set) and making `IDF_HOME` available as an environment variable at run time
 
 A bunch of details about which you'd rather not worry! Rest easy, my friend, and simply include IDF's makefile from your sim's `S_overrides.mk`:
 
