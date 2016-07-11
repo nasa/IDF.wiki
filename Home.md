@@ -1,5 +1,7 @@
 [[images/logo.png]]
 
+# Input Device Framework
+
 * [[Installation]]
   * [Supported Operating Systems](Installation#supported-operating-systems)
   * [Prerequisites](Installation#prerequisites)
