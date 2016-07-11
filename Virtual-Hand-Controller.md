@@ -48,7 +48,7 @@ import idf.config
 idf.config.launchVirtualController("example.virtualLayout")
 ```
 
-`IDF_HOME` will be set automatically if you include IDF's [Trick Makefile](Trick-Integration#makefile) from your `S_overrides.mk`. See `examples/trick/SIM_virtual_hand_controller_python` for an example.
+`IDF_HOME` will be set automatically if you include IDF's [Sim Makefile](Trick-Integration#sim-makefile) from your `S_overrides.mk`. See `examples/trick/SIM_virtual_hand_controller_python` for an example.
 
 ### C++
 
