@@ -12,7 +12,7 @@
   * [Python Module](Trick-Integration#python-module)
   * [[Virtual Hand Controller]]
 * Tools
-  * [[Device Configuration]]
+  * [[Configurator]]
   * [[HID Scanner]]
 
 # Doxygen Documentation
