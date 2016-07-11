@@ -11,8 +11,9 @@
   * [Sim Object](Trick-Integration#sim-object)
   * [Python Module](Trick-Integration#python-module)
   * [[Virtual Hand Controller]]
-* [[Device Configuration]]
-* [[HID Scanner]]
+* Tools
+  * [[Device Configuration]]
+  * [[HID Scanner]]
 
 # Doxygen Documentation
 
