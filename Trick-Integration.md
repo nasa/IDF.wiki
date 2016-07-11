@@ -1,6 +1,6 @@
 IDF offers several conveniences to ease integration with a [Trick](https://github.com/nasa/trick) simulation. They can all be found under the `trick` directory.
 
-# Makefile
+# Sim Makefile
 
 `trick/makefiles/core.mk` handles all of the stuff you'd usually have to put in your sims's `S_overrides.mk` file:
 
