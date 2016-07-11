@@ -12,7 +12,7 @@ IDF offers several conveniences to ease integration with a [Trick](https://githu
 A bunch of details about which you'd rather not worry! Rest easy, my friend, and simply include IDF's makefile from your sim's `S_overrides.mk`:
 
 ```make
-include ${IDF_HOME}/trick/makefiles/core.mk
+include <path to IDF>/trick/makefiles/core.mk
 ```
 
 # Sim Object
