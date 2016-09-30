@@ -54,7 +54,7 @@ IDF's own example simulations use this approach, so if you need a little more su
 
 # Python Module
 
-Are you still programming in the compiled side of Trick? Didn't you know that you can write entire simulations in the input file!? Type safety and proactive syntax checking be damned! If you like your errors at run time, `trick/python/idf` is for you. It's primary feature is the `idf.config.Configurator` class which, in cooperation with an `IdfInputDeviceManager`, allows you to configure your input devices from the input file. It's constructor looks like this:
+Are you still programming in the compiled side of Trick? Didn't you know that you can write entire simulations in the input file!? Type safety and proactive syntax checking be damned! If you like your errors at run time, `3rdParty/trick/python/idf` is for you. It's primary feature is the `idf.config.Configurator` class which, in cooperation with an `IdfInputDeviceManager`, allows you to configure your input devices from the input file. It's constructor looks like this:
 
 ```python
 def __init__(self, deviceManager, vhcVariableName = None)
@@ -77,3 +77,38 @@ self.addMasterDevice(trick.UsbWingMan())
 ### addMasterDevice
 
 While the `Configurator` is pretty flexible as to how it searches for devices, once it's found them, someone has to tell it what to do with them. That someone, of course, is you! `addMasterDevice` is an abstract method that you must override, providing the logic necessary to connect the specified device to your simulation. This could be as simple as creating a single `Controller` and assigning it to a pointer in your `IdfInputDeviceManager` subclass or as complex as creating multiple `Controller`s and `MutualExclusionGroup`s and adding them to `CompositeController`s. It all depends on what you want a device added via this method to do.
+
+### Converting from the Old Style
+Before IDF started offering built-in Trick integration, the NExSyS project maintained a file containing much of the functionality now in IDF's Python module. Now that it's gone, you'll have to make a few changes to achieve the same results.
+
+#### Move `~/.nexsys/idf.py` to `~/.idf/config.py`
+IDF's user configuration file has moved locations and changed names to reflect its independence from the NExSyS project.
+
+#### Prepend Calls With `self.`
+`~/.nexsys/idf.py` was executed in the global namespace where all of the IDF functions were defined. Most of those functions are now methods of the `idf.config.Configurator` class, although some remain functions in the `idf.config` module. `~/.idf/config.py` is executed in the `Configurator`'s context, so methods should be prepended with `self.`. See the source file `3rdParty/trick/python/idf/config.py` or the Doxygen documentation for specifics. Here's a cheat sheet:
+
+* Must be prepended with `self.`
+```python
+useFirstAvailableDevice
+addMasterDevice
+```
+
+* Must not be prepended with `self.`
+```python
+launchVirtualController
+makeMutuallyExclusive
+```
+
+#### Update Your Input Files
+Here's a typical old-style input file:
+```python
+execfile("Modified_data/nexsys/base/utils/hc/idf.py")
+loadUserIdfConfig()
+```
+`Modified_data/nexsys/base/utils/hc/idf.py` contained the IDF functions, and `loadUserIdfConfig` `execfile`'d `~/.nexsys/idf.py`. The new user configuration file, `~/.nexsys/idf.py`, is automatically `execfile`'d from `idf.config.Configurator`'s constructor, which you can instantiate after `import`ing IDF's Python module. However, projects still need to implement `addMasterDevice` (as noted in the above section), so you'll likely import a project-specific module that defines a class inheriting from `idf.config.Configurator`. In NExSyS's case, that module is `base.handcontrollers.config`, so the input file looks like this:
+
+```python
+import base.handcontrollers.config
+base.handcontrollers.config.Configurator(inputDeviceManager)
+```
+Where `inputDeviceManager` is an instance of `nexsys_common/S_modules/InputDeviceManager.sm`.
