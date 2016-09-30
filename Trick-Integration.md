@@ -2,7 +2,7 @@ IDF offers several conveniences to ease integration with a [Trick](https://githu
 
 # Sim Makefile
 
-`3rdParty/trick/makefiles/core.mk` handles all of the stuff you'd usually have to put in your sims's `S_overrides.mk` file:
+`3rdParty/trick/makefiles/core.mk` handles all of the stuff you'd usually have to put in your sim's `S_overrides.mk` file:
 
 - including the path to header files in `TRICK_CFLAGS` and `TRICK_CXXFLAGS`
 - including the path to sim objects in `TRICK_SFLAGS`
