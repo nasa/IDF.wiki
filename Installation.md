@@ -25,7 +25,20 @@ You'll also need at least Java SE 8 if you want to use the [[Virtual Hand Contro
 If you're using IDF with [Trick](https://github.com/nasa/trick), you don't need to build the IDF library. Stop reading this page and skip to [[Trick Integration]]!
 
 **Standalone**  
-I don't have any fancy configure script yet, so just `cd` to the top directory, type `make`, and cross your fingers! `libidf.a` will appear in the `build/lib` directory (hopefully).
+IDF uses [CMake](https://cmake.org/) as its build environment.
+
+```bash
+mkdir build
+cd build
+cmake ..
+make
+```
+
+CMake will, by default, choose a generator for the most appropriate native build system (`make`, in this example), which varies by operating system. However, you can force a particular generator via the `-G` option. See the `GENERATORS` section of `man cmake` for a list of generators available on your platform.
 
 # Installing
-There's no install target yet either. One day, I'll learn Autotools. But not today.
+CMake generally produces an install target for the chosen build system. For instance, with `make`:
+
+```bash
+make install
+```
