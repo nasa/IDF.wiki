@@ -1,4 +1,4 @@
-While there is a serial number field for USB devices, manufactures often leave it empty, giving you no way to differentiate identical devices. One solution is to write a udev rule that creates a symbolic link based on the physical USB port that that the device is plugged into. Then you can use the `devicePath` parameter of `UsbDevice`'s constructor to select a specific device.
+While there is a serial number field for USB devices, manufactures often leave it empty, giving you no way to differentiate identical devices. One solution is to write a udev rule that creates a symbolic link based on the physical USB port that that the device is plugged into. Then you can use `UsbDevice::setPath` to select a specific device.
 
 Start by getting all the information for a device node:
 
