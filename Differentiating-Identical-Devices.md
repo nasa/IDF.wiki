@@ -68,6 +68,11 @@ and the attributes from one single parent device.
     ATTRS{product}=="PLAYSTATION(R)3 Controller"
 ```
 
+We only want to act when a new device is plugged in:
+```
+ACTION=="add"
+```
+
 We want to match against the `hidraw*` node, so we'll need the following udev key:
 ```
 SUBSYSTEM=="hidraw"
@@ -78,7 +83,12 @@ To match against the physical USB port, we need a key that represents that. I'm 
 KERNELS=="3-9.2:1.0"
 ```
 
+We should make sure we only match against the device we're looking for:
+```
+ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268"
+```
+
 Finally, we want to make a symlink. The final rules looks like this:
 ```
-SUBSYSTEM=="hidraw", KERNELS=="3-9.2:1.0", SYMLINK+="right_thc"
+ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="3-9.2:1.0", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268", SYMLINK+="right_thc"
 ```
