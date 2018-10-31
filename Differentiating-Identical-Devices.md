@@ -92,3 +92,5 @@ Finally, we want to make a symlink. The final rules looks like this:
 ```
 ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="3-9.2:1.0", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268", SYMLINK+="right_thc"
 ```
+
+Note that this only works for Linux systems. IDF ultimately opens devices via [`hid_open_path`](https://github.com/nasa/IDF/blob/master/include/hidapi/hidapi/hidapi.h#L173), which takes a platform-specific path that you can only safely get from `hid_enumerate`. On Linux, it's a file system path that you can resolve a symbolic link to. On Mac, it's not.
