@@ -1,0 +1,23 @@
+# Game Controllers
+* [Xbox 360](https://www.amazon.com/Xbox-360-Wireless-Controller-Packaging-Black/dp/B073WJCQGT?th=1) by Microsoft
+* [Dualshock 3](https://www.amazon.com/PlayStation-Dualshock-Wireless-Controller-Black-3/dp/B0015AARJI) (PlayStation 3) by Sony Interactive Entertainment
+* [DualShock 4](https://www.amazon.com/DualShock-Wireless-Controller-PlayStation-Black-4/dp/B01LWVX2RG) (PlayStation 4) by Sony Interactive Entertainment
+* [Gamepad Pro](https://www.amazon.com/Kensington-Gravis-Gamepad-Pro-USB/dp/B00000K4TQ) by Kensington/Gravis
+
+# Joysticks
+* [WingMan Extreme](https://www.amazon.com/Logitech-WingMan-Extreme-Digital-3D-Joystick/dp/B0000541CJ) by Logitech
+* [Extreme 3D Pro](https://www.logitechg.com/en-us/products/gamepads/extreme-3d-pro-joystick.html) by Logitech
+* One of the [F.L.Y. models](https://www.amazon.com/Mad-Catz-F-L-Y-5-Stick-PC/dp/B001EYU1VO) by Mad Catz (not sure if it's the one in the link)
+* A couple of custom models by CH Products
+
+# Mice
+* [SpaceNavigator](https://www.amazon.com/3Dconnexion-3DX-700028-SpaceNavigator-3D-Mouse/dp/B000LB7G00) by 3dconnexion
+* [SpaceExplorer](https://www.amazon.com/connexion-SpaceExplorer-Navigation-Interface-3DX-700026/dp/B000LB5IXC) by 3dconnexion
+* [SpaceMouse Pro](https://www.3dconnexion.com/spacemouse_pro/en/) by 3dconnexion
+
+# Hand Controllers
+* The THC/RHC pair used in Orion
+
+# Foot Pedals
+* [Pro Pedals](http://www.chproducts.com/Pro-Pedals-v13-d-716.html) by CH Products
+* [Pro Flight Rudder Pedals](https://www.saitek.com/uk/prod-bak/pedals.html) by Saitek
