@@ -1,6 +1,8 @@
-While there is a serial number field for USB devices, manufactures often leave it empty, giving you no way to differentiate identical devices. One solution is to write a udev rule that creates a symbolic link based on the physical USB port that that the device is plugged into. Then you can use `UsbDevice::setPath` to select a specific device.
+If you're lucky enough to have a device that populates the serial number field in its USB descriptor (use [HID Scanner](HID-Scanner) to find out), you can use [UsbDevice::setSerialNumber](https://github.com/nasa/IDF/blob/master/include/idf/UsbDevice.hh#L66) to differentiate otherwise identical devices. Unfortunately, manufactures often leave this field empty. In that case, the only way to tell them apart is by which USB port they're plugged into.
 
-Start by getting all the information for a device node:
+One solution is to write a udev rule that creates a symbolic link based on the USB port. Then you can use `UsbDevice::setPath` to select a specific device. Note that this only works for Linux systems. IDF ultimately opens devices via [`hid_open_path`](https://github.com/nasa/IDF/blob/master/include/hidapi/hidapi/hidapi.h#L173), which takes a platform-specific path that you can only safely get from `hid_enumerate`. On Linux, it's a file system path that you can resolve a symbolic link to. On Mac, it's not.
+
+Start by plugging and unplugging your device while watching `/dev` to see which `hidraw` file it's currently associated with. While you could pass that to `setPath`, there's no guarantee the path will be the same every time you plug it in or turn on the computer. The fool-proof way is to use the path through the bus, which doesn't change from boot to boot. Once you've got the `hidraw` path, use `udevadm` on that to get the information necessary to create the proper rule.
 
 ```bash
 udevadm info --attribute-walk --name=/dev/hidraw2
@@ -83,7 +85,7 @@ To match against the physical USB port, we need a key that represents that. I'm 
 KERNELS=="3-9.2:1.0"
 ```
 
-We should make sure we only match against the device we're looking for:
+We should make sure we only match against the device we're looking for (use [HID Scanner](HID-Scanner) to get the vendor and product IDs):
 ```
 ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268"
 ```
@@ -92,5 +94,3 @@ Finally, we want to make a symlink. The final rules looks like this:
 ```
 ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="3-9.2:1.0", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268", SYMLINK+="right_thc"
 ```
-
-Note that this only works for Linux systems. IDF ultimately opens devices via [`hid_open_path`](https://github.com/nasa/IDF/blob/master/include/hidapi/hidapi/hidapi.h#L173), which takes a platform-specific path that you can only safely get from `hid_enumerate`. On Linux, it's a file system path that you can resolve a symbolic link to. On Mac, it's not.
