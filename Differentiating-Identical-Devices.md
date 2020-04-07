@@ -95,4 +95,4 @@ Finally, we want to make a symlink. The final rules looks like this:
 ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="3-9.2:1.0", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268", SYMLINK+="my_controller"
 ```
 
-You might have already created a udev file for [device permissions](Device-Permissions), in which case you can add your new rule there as well. The symlink will be created under `/dev` when a device matching your rule is plugged in, and it will be removed when that device is unplugged. Finally, you can now use `setPath` with that symlink, which will point to whatever `hidraw` file it happened to get associated with this time.
+You might have already created a udev file for [device permissions](Device-Permissions), in which case you can add your new rule there as well. The symlink will be created under `/dev` when a device matching your rule is plugged in, and it will be removed when that device is unplugged. Finally, you can now use `setPath` with that symlink, which will point to whatever `hidraw` file the device happened to get associated with this time.
