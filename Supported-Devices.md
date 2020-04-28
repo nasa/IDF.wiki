@@ -21,3 +21,6 @@
 # Foot Pedals
 * [Pro Pedals](http://www.chproducts.com/Pro-Pedals-v13-d-716.html) by CH Products
 * [Pro Flight Rudder Pedals](https://www.saitek.com/uk/prod-bak/pedals.html) by Saitek
+
+# Unsupported Devices
+* Xbox controllers by 3rd-party manufacturer Performance Designed Products (USB Vendor ID 0x0E6F) do not identify themselves as Human Interface Devices and cannot be seen by IDF
