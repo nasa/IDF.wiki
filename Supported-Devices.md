@@ -22,5 +22,8 @@
 * [Pro Pedals](http://www.chproducts.com/Pro-Pedals-v13-d-716.html) by CH Products
 * [Pro Flight Rudder Pedals](https://www.saitek.com/uk/prod-bak/pedals.html) by Saitek
 
+# Keyboards
+Keyboards that adhere to the HID spec for USB keyboards (see [here](https://www.usb.org/sites/default/files/hid1_11.pdf) and [here](https://www.usb.org/sites/default/files/documents/hut1_12v2.pdf)). While IDF maintains a [list](https://github.com/nasa/IDF/blob/master/source/idf/UsbDevice.cpp#L32) of vendor and product IDs for supported devices, that didn't seem feasible for something as prolific as keyboards, so you must provide that information to `UsbKeyboard`'s [constructor](https://github.com/nasa/IDF/blob/master/include/idf/UsbKeyboard.hh#L32) for now. You can obtain the IDs via the [[HID Scanner]].
+
 # Unsupported Devices
 * Xbox controllers by 3rd-party manufacturer Performance Designed Products (USB Vendor ID 0x0E6F) do not identify themselves as Human Interface Devices and cannot be seen by IDF
