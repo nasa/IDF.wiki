@@ -43,5 +43,12 @@ When you have an idea of what keys you want to use, the next step is to pass the
 For joysticks, you can usually directly pass a class member (such as [`Wingman::forwardBackwardPivot`](https://github.com/nasa/IDF/blob/master/include/idf/WingMan.hh) for pitch) since it can express the full range by itself. For binary inputs like a keyboard key, some extra effort is required. You probably want positive pitch in response to one key, negative pitch in response to another, and no pitch if neither is pressed. For this, we need a [`CompositeInput`](https://github.com/nasa/IDF/blob/master/include/idf/CompositeInput.hh), which will allow us to combine two (or more) inputs into one. For instance:
 
 ```c++
-
+UsbKeyboard keyboard(0x413C, 0x2101);
+CompositeInput pitch = CompositeInput();
+// command positive pitch when the up arrow is pressed
+pitch.addInput(keyboard.upArrow);
+// command negative pitch when the down arrow is pressed
+pitch.addInput(keyboard.downArrow, -1);
 ```
+
+Now we have an `Input` that we can pass to `SingleFlightController`'s constructor as the `pitch` argument. Repeat for the other five parameters, and you've got yourself a flying keyboard! See [`SIM_composite_inputs`](https://github.com/nasa/IDF/tree/master/3rdParty/trick/examples/SIM_composite_inputs) for a working example.
