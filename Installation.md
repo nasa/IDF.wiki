@@ -6,7 +6,10 @@ IDF should work on Mac OS X and most flavors of Linux. It does not support Windo
 
 IDF requires a couple of libraries that you'll need to install via your package manager if they're not already present.
 
-**Linux (RedHat variants)**  
+**Linux (RHEL 8)**
+`sudo yum install systemd-udev systemd-devel`
+
+**Linux (older RedHat variants)**  
 `sudo yum install libudev libudev-devel`
 
 **Linux (Debian variants)**  
