@@ -90,6 +90,8 @@ We should make sure we only match against the device we're looking for (use [HID
 ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268"
 ```
 
+If `ENV` doesn't work, you might try `ATTRS` (with `idVendor` and `idProduct`) instead. I'm not clear on how they differ, but [here's a start](https://unix.stackexchange.com/a/598900).
+
 Finally, we want to make a symlink. The final rules looks like this:
 ```
 ACTION=="add", SUBSYSTEM=="hidraw", KERNELS=="3-9.2:1.0", ENV{ID_VENDOR_ID}=="054c", ENV{ID_MODEL_ID}=="0268", SYMLINK+="my_controller"
