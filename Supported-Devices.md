@@ -6,8 +6,8 @@
 * [Gamepad Pro](https://www.amazon.com/Kensington-Gravis-Gamepad-Pro-USB/dp/B00000K4TQ) by Kensington/Gravis
 
 # Joysticks
-* [WingMan Extreme](https://www.amazon.com/Logitech-WingMan-Extreme-Digital-3D-Joystick/dp/B0000541CJ) by Logitech
 * [Extreme 3D Pro](https://www.logitechg.com/en-us/products/gamepads/extreme-3d-pro-joystick.html) by Logitech
+* [WingMan Extreme](https://www.amazon.com/Logitech-WingMan-Extreme-Digital-3D-Joystick/dp/B0000541CJ) by Logitech
 * [Saitek Pro Flight X52 Flight System](https://www.amazon.com/Logitech-X52-Flight-Control-System/dp/B07QYQVQFS/) by Logitech
 * [Saitek Pro X56 Rhino HOTAS](https://www.amazon.com/Saitek-Flight-Controller-SCB432210002-01/dp/B01CZTSS3O/) by Logitech (Dual USB devices require custom ~/.idf/config.py to use in conjuction)
 * One of the [F.L.Y. models](https://www.amazon.com/Mad-Catz-F-L-Y-5-Stick-PC/dp/B001EYU1VO) by Mad Catz (not sure if it's the one in the link)
