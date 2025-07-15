@@ -30,3 +30,4 @@ Keyboards that adhere to the HID spec for USB keyboards (see [here](https://www.
 
 # Unsupported Devices
 * Xbox controllers by 3rd-party manufacturer Performance Designed Products (USB Vendor ID 0x0E6F) do not identify themselves as Human Interface Devices and cannot be seen by IDF
+* Xbox One Wireless controller model 1537 (ie Launch models), and model 1697 (2015 update) do not identify themselves as Human Interface Devices. See Summary table on Wikipedia for ways to tell models apart cosmetically: https://en.wikipedia.org/wiki/Xbox_Wireless_Controller#Summary Otherwise will need to open the battery compartment to find the model number
