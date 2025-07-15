@@ -1,6 +1,6 @@
 # Game Controllers
 * [Xbox 360](https://www.amazon.com/Xbox-360-Wireless-Controller-Packaging-Black/dp/B073WJCQGT?th=1) by Microsoft
-* [Xbox One](https://www.amazon.com/Microsoft-Xbox-One-Wireless-Controller-Packing/dp/B077YLDC5N/) by Microsoft
+* [Xbox One S Wireless Controller (model 1708)](https://www.amazon.com/Microsoft-Xbox-One-Wireless-Controller-Packing/dp/B077YLDC5N/) by Microsoft, [Disambiguation](https://en.wikipedia.org/wiki/Xbox_Wireless_Controller#Summary)
 * [Dualshock 3](https://www.amazon.com/PlayStation-Dualshock-Wireless-Controller-Black-3/dp/B0015AARJI) (PlayStation 3) by Sony Interactive Entertainment
 * [DualShock 4](https://www.amazon.com/DualShock-Wireless-Controller-PlayStation-Black-4/dp/B01LWVX2RG) (PlayStation 4) by Sony Interactive Entertainment
 * [Gamepad Pro](https://www.amazon.com/Kensington-Gravis-Gamepad-Pro-USB/dp/B00000K4TQ) by Kensington/Gravis
