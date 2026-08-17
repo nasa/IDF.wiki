@@ -16,6 +16,7 @@
 * Tools
   * [[Configurator]]
   * [[HID Scanner]]
+  * [[Decoder]]
 * [[Supported Devices]]
 
 # Doxygen Documentation
