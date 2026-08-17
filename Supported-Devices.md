@@ -4,7 +4,6 @@
 * [Dualshock 3](https://www.amazon.com/PlayStation-Dualshock-Wireless-Controller-Black-3/dp/B0015AARJI) (PlayStation 3) by Sony Interactive Entertainment
 * [DualShock 4](https://www.amazon.com/DualShock-Wireless-Controller-PlayStation-Black-4/dp/B01LWVX2RG) (PlayStation 4) by Sony Interactive Entertainment
 * [Gamepad Pro](https://www.amazon.com/Kensington-Gravis-Gamepad-Pro-USB/dp/B00000K4TQ) by Kensington/Gravis
-* Generic Support for all HID Joysticks
 
 # Joysticks
 * [Extreme 3D Pro](https://www.logitechg.com/en-us/products/gamepads/extreme-3d-pro-joystick.html) by Logitech
@@ -15,7 +14,7 @@
 * [Hotas Warthog](https://www.thrustmaster.com/en-us/products/hotas-warthog-flight-stick/) by ThrustMaster *joystick only
 * [T.16000M FCS](https://www.thrustmaster.com/en-us/products/t-16000m-fcs/) by ThrustMaster *joystick only, with considerations for hand-mode switch
 * A couple of custom models by CH Products
-* Generic Support for all HID Joysticks
+* Generic Support for all HID Joysticks, see wiki page [Generic HID Joystick Support](../Generic-HID-Joystick-Support)
 
 # Mice
 * [SpaceNavigator](https://www.amazon.com/3Dconnexion-3DX-700028-SpaceNavigator-3D-Mouse/dp/B000LB7G00) by 3dconnexion
